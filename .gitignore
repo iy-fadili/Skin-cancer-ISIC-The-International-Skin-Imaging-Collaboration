@@ -1,0 +1,9 @@
+Train/
+Test/
+models/
+.ipynb_checkpoints/
+__pycache__/
+*.h5
+*.keras
+*.pkl
+*.joblib

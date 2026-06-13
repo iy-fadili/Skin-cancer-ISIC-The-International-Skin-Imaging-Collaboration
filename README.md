@@ -1,61 +1,165 @@
-# Project Name
-Skin-cancer-ISIC-The-International-Skin-Imaging-Collaboration
+# Skin Cancer Classification with Transfer Learning and Grad-CAM
 
-> Assignment To build a CNN based model which can accurately detect melanoma. 
+An improved, recruiter-ready deep learning project for multi-class skin lesion classification using TensorFlow/Keras, transfer learning, robust evaluation, and Grad-CAM explainability.
 
+## Objective
 
-## Table of Contents
-* [General Info](#general-information)
-* [Technologies Used](#technologies-used)
-* [Conclusions](#conclusions)
-* [Acknowledgements](#acknowledgements)
+The goal of this contribution is to improve the original skin cancer classification notebook into a clean, reproducible Medical AI workflow. The improved notebook keeps the original folder-based dataset approach while adding stronger modeling practices, evaluation metrics, explainability, and clear documentation.
 
-<!-- You can include any other section that is pertinent to your problem -->
+This project is designed for educational and portfolio purposes. It does not provide clinical diagnosis.
 
-## General Information
-To build a CNN based model which can accurately detect melanoma. Melanoma is a type of cancer that can be deadly if not detected early. It accounts for 75% of skin cancer deaths. A solution that can evaluate images and alert dermatologists about the presence of melanoma has the potential to reduce a lot of manual effort needed in diagnosis.
-The dataset consists of 2357 images of malignant and benign oncological diseases, which were formed from the International Skin Imaging Collaboration (ISIC). All images were sorted according to the classification taken with ISIC, and all subsets were divided into the same number of images, with the exception of melanomas and moles, whose images are slightly dominant.
+## Dataset Description
 
+The project uses the ISIC skin lesion image dataset organized into train and test folders:
 
-The data set contains the following diseases:
+```text
+Train/
+  actinic keratosis/
+  basal cell carcinoma/
+  ...
+Test/
+  actinic keratosis/
+  basal cell carcinoma/
+  ...
+```
 
-Actinic keratosis
-Basal cell carcinoma
-Dermatofibroma
-Melanoma
-Nevus
-Pigmented benign keratosis
-Seborrheic keratosis
-Squamous cell carcinoma
-Vascular lesion
+The notebook uses `tf.keras.utils.image_dataset_from_directory`, so each class should be stored in its own subfolder.
 
- 
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
+## Classes
 
-## Conclusions
-Analysis on the data set is part of the python notebook
+The classification task contains 9 skin lesion categories:
 
-<!-- You don't have to answer all the questions - just the ones relevant to your project. -->
+- actinic keratosis
+- basal cell carcinoma
+- dermatofibroma
+- melanoma
+- nevus
+- pigmented benign keratosis
+- seborrheic keratosis
+- squamous cell carcinoma
+- vascular lesion
 
+## My Contributions
 
-## Technologies Used
+- Reworked the project into a reproducible Medical AI notebook.
+- Added flexible relative dataset paths using `Train/` and `Test/`.
+- Added exploratory data analysis for class distribution and sample images.
+- Added optimized `tf.data` pipelines with caching, shuffling, and prefetching.
+- Added data augmentation for image robustness.
+- Added a baseline CNN model for comparison.
+- Added transfer learning with EfficientNetB0.
+- Added fine-tuning with a low learning rate.
+- Added classification report, confusion matrix, macro F1-score, and weighted F1-score.
+- Added Grad-CAM explainability for visual model interpretation.
+- Added error analysis for misclassified examples.
+- Added limitations, medical disclaimer, and future improvement roadmap.
+
+## Tech Stack
+
 - Python
-- Numpy
-- Panda
+- TensorFlow / Keras
+- NumPy
+- Pandas
 - Matplotlib
 - Seaborn
-- Keras
-- tensorflow
+- scikit-learn
+- Pillow
+- OpenCV
 - Jupyter Notebook
 
-<!-- As the libraries versions keep on changing, it is recommended to mention the version of library used in this project -->
+## Project Structure
 
-## Contact
-Created by [@cnnnaveen1] - feel free to contact me!
+```text
+.
+├── README.md
+├── requirements.txt
+├── CONTRIBUTION_SUMMARY.md
+├── Skin_Cancer_Classification_Improved_Ahmed_Fadili.ipynb
+├── src/
+│   └── utils.py
+├── Train/
+│   └── class folders...
+└── Test/
+    └── class folders...
+```
 
+## How to Run
 
-<!-- Optional -->
-<!-- ## License -->
-<!-- This project is open source and available under the [... License](). -->
+1. Clone the repository.
+2. Place the dataset folders at the project root:
+   - `Train/`
+   - `Test/`
+3. Install dependencies:
 
-<!-- You don't have to include all sections - just the one's relevant to your project -->
+```bash
+pip install -r requirements.txt
+```
+
+4. Start Jupyter:
+
+```bash
+jupyter notebook
+```
+
+5. Open and run:
+
+```text
+Skin_Cancer_Classification_Improved_Ahmed_Fadili.ipynb
+```
+
+If your dataset is stored elsewhere, update the path variables in the notebook:
+
+```python
+data_dir_train = pathlib.Path("Train")
+data_dir_test = pathlib.Path("Test")
+```
+
+## Results
+
+Results should be generated by running the notebook on the available dataset.
+
+Placeholder metrics to complete after execution:
+
+| Model | Validation Accuracy | Test Accuracy | Macro F1 | Weighted F1 |
+| --- | --- | --- | --- | --- |
+| Baseline CNN | To be added | To be added | To be added | To be added |
+| EfficientNetB0 Transfer Learning | To be added | To be added | To be added | To be added |
+| EfficientNetB0 Fine-Tuned | To be added | To be added | To be added | To be added |
+
+No clinical performance claims are made until the notebook is executed and externally validated.
+
+## Explainability
+
+The improved notebook includes Grad-CAM visualization for the transfer learning model. Grad-CAM highlights image regions that contributed most strongly to the predicted class, helping reviewers inspect whether the model is focusing on plausible lesion areas.
+
+Explainability is useful for model inspection, but it does not prove clinical validity.
+
+## Limitations
+
+- This project is educational and not intended for clinical diagnosis.
+- Dataset size may be limited.
+- Class imbalance can affect sensitivity for underrepresented lesion types.
+- Dataset bias and skin tone representation should be evaluated carefully.
+- External validation on independent datasets is required.
+- Clinical deployment requires dermatologist review, prospective validation, and regulatory approval.
+- Model explainability methods such as Grad-CAM are interpretability aids, not clinical evidence.
+
+## Future Improvements
+
+- Train on larger and newer ISIC datasets.
+- Use class weighting or focal loss for class imbalance.
+- Improve augmentation with clinically appropriate transformations.
+- Add cross-validation.
+- Compare EfficientNet, ResNet, DenseNet, and Vision Transformer models.
+- Evaluate fairness across skin tones and demographic groups.
+- Deploy an educational demo using Streamlit or FastAPI.
+- Add model monitoring and data drift checks.
+- Add experiment tracking with MLflow or Weights & Biases.
+
+## Medical Disclaimer
+
+This project is for educational and research purposes only. It must not be used to diagnose, treat, or make medical decisions. Skin cancer diagnosis requires evaluation by qualified healthcare professionals. Any clinical use would require rigorous validation, dermatologist oversight, and regulatory approval.
+
+## Author
+
+Ahmed Fadili, PhD | Machine Learning Engineer | Data Scientist | Python Developer
